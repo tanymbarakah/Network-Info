@@ -92,6 +92,64 @@ fun DashboardScreen(viewModel: CellularViewModel, navController: NavController) 
             }
         }
 
+        // Advanced Network Intelligence Quick Access Card
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = TelecomSurfaceVariant)
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    text = "ADVANCED NETWORK INTELLIGENCE",
+                    color = TelecomPrimary,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.sp
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Button(
+                        onClick = { navController.navigate(Screen.WifiIntelligence.route) },
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.buttonColors(containerColor = TelecomSurface)
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(Icons.Default.Wifi, contentDescription = null, tint = TelecomPrimary, modifier = Modifier.size(20.dp))
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text("Wi-Fi", color = TelecomTextPrimary, fontSize = 11.sp)
+                        }
+                    }
+                    Button(
+                        onClick = { navController.navigate(Screen.CellularScan.route) },
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.buttonColors(containerColor = TelecomSurface)
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(Icons.Default.NetworkCheck, contentDescription = null, tint = TelecomSecondary, modifier = Modifier.size(20.dp))
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text("Operators", color = TelecomTextPrimary, fontSize = 11.sp)
+                        }
+                    }
+                    Button(
+                        onClick = { navController.navigate(Screen.NetworkPerformance.route) },
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.buttonColors(containerColor = TelecomSurface)
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(Icons.Default.Speed, contentDescription = null, tint = TelecomAccent, modifier = Modifier.size(20.dp))
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text("Speed Test", color = TelecomTextPrimary, fontSize = 11.sp)
+                        }
+                    }
+                }
+            }
+        }
+
         // Serving Cell & Signal Strength Card
         Card(
             modifier = Modifier.fillMaxWidth(),

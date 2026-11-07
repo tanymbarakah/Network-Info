@@ -66,6 +66,9 @@ fun NavGraph(viewModel: CellularViewModel) {
             composable(Screen.History.route) { HistoryScreen(viewModel) }
             composable(Screen.Settings.route) { SettingsScreen(viewModel) }
             composable(Screen.DeveloperProfile.route) { DeveloperProfileScreen(navController) }
+            composable(Screen.WifiIntelligence.route) { WifiScreen(navController) }
+            composable(Screen.NetworkPerformance.route) { PerformanceScreen(navController) }
+            composable(Screen.CellularScan.route) { CellularScanScreen(navController) }
         }
     }
 }

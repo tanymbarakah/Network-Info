@@ -14,4 +14,7 @@ sealed class Screen(val route: String, val title: String, val icon: ImageVector)
     object History : Screen("history", "History", Icons.Default.History)
     object Settings : Screen("settings", "Settings", Icons.Default.Settings)
     object DeveloperProfile : Screen("developer_profile", "Developer Profile", Icons.Default.Info)
+    object WifiIntelligence : Screen("wifi_intelligence", "Wi-Fi Intelligence", Icons.Default.Wifi)
+    object NetworkPerformance : Screen("network_performance", "Network Performance", Icons.Default.Speed)
+    object CellularScan : Screen("cellular_scan", "Operator Analysis", Icons.Default.NetworkCheck)
 }
