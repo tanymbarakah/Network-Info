@@ -18,6 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.networkinfo.ui.components.LiveNetworkWidget
 import com.example.networkinfo.ui.navigation.Screen
 import com.example.networkinfo.ui.theme.*
 import com.example.networkinfo.viewmodel.CellularViewModel
@@ -91,6 +92,9 @@ fun DashboardScreen(viewModel: CellularViewModel, navController: NavController) 
                 }
             }
         }
+
+        // Stunning Semi-Transparent Glassmorphism Live Network Monitor Widget
+        LiveNetworkWidget()
 
         // Advanced Network Intelligence Quick Access Card
         Card(
