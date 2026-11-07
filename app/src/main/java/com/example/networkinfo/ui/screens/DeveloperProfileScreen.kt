@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.networkinfo.R
 import com.example.networkinfo.data.DeveloperConfig
 import com.example.networkinfo.ui.theme.*
 
@@ -35,10 +36,6 @@ import com.example.networkinfo.ui.theme.*
 fun DeveloperProfileScreen(navController: NavController) {
     val context = LocalContext.current
     val scrollState = rememberScrollState()
-
-    val profileResId = remember {
-        context.resources.getIdentifier("developer_profile", "drawable", context.packageName)
-    }
 
     fun openUrl(url: String) {
         try {
@@ -99,21 +96,12 @@ fun DeveloperProfileScreen(navController: NavController) {
                     .border(BorderStroke(2.dp, TelecomPrimary), CircleShape),
                 contentAlignment = Alignment.Center
             ) {
-                if (profileResId != 0) {
-                    Image(
-                        painter = painterResource(id = profileResId),
-                        contentDescription = "Developer Portrait",
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop
-                    )
-                } else {
-                    Icon(
-                        Icons.Default.Person,
-                        contentDescription = "Fallback Avatar",
-                        modifier = Modifier.size(64.dp),
-                        tint = TelecomPrimary
-                    )
-                }
+                Image(
+                    painter = painterResource(id = R.drawable.developer_profile),
+                    contentDescription = "Developer Portrait",
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop
+                )
             }
 
             // Name & Title
