@@ -61,9 +61,7 @@ class CellularViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun startMonitoring() {
-        if (pollingJob?.isActive == true) return
-
+    fun restartLocation() {
         viewModelScope.launch {
             try {
                 repository.getLocationFlow().collect { loc ->
@@ -72,6 +70,24 @@ class CellularViewModel(application: Application) : AndroidViewModel(application
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
+            }
+        }
+    }
+
+    fun startMonitoring() {
+        if (pollingJob?.isActive == true) return
+
+        viewModelScope.launch {
+            while (isActive) {
+                try {
+                    repository.getLocationFlow().collect { loc ->
+                        _locationInfo.value = loc
+                        updateTowerAnalysis()
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+                delay(3000L)
             }
         }
 

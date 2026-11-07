@@ -18,10 +18,12 @@ import com.example.networkinfo.viewmodel.CellularViewModel
 
 class MainActivity : ComponentActivity() {
 
+    private var viewModelRef: CellularViewModel? = null
+
     private val requestPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { _ ->
-        // Permissions result received
+        viewModelRef?.restartLocation()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -56,6 +58,7 @@ class MainActivity : ComponentActivity() {
                         AppSplashScreen(onTimeout = { showSplash = false })
                     } else {
                         val viewModel: CellularViewModel = viewModel()
+                        viewModelRef = viewModel
                         NavGraph(viewModel = viewModel)
                     }
                 }
